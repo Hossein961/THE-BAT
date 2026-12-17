@@ -621,7 +621,7 @@ function startFromRoutine(rt) {
   draft = newDraft();
   draft.title = rtName(rt); draft.startedAt = Date.now();
   draft.exercises = rt.exercises.map(x => typeof x === 'string' ? makeExercise(x)
-    : Object.assign(makeExercise(x.name), { bar: !!x.bar, rest: x.rest || REST, target: x.target || '' }, lastTimeFor(x.name) || !x.sets || !x.sets.length ? {} : { sets: x.sets.map(s => ({ w: s.w, r: s.r, t: s.t || 'n' })) }));
+    : Object.assign(makeExercise(x.name), { bar: !!x.bar, rest: x.rest || REST, x.target || '', angle: x.angle || 0 }, lastTimeFor(x.name) || !x.sets || !x.sets.length ? {} : { sets: x.sets.map(s => ({ w: s.w, r: s.r, t: s.t || 'n' })) }));
   saveDraft(); render(); toast(t('startedRoutine', draft.title));
 }
 
@@ -953,7 +953,7 @@ function renderHistory() {
       h('div', { class: 'row' },
         h('button', { class: 'btn sm', text: t('repeat'), onclick: () => {
           draft = newDraft(); draft.title = s.title || ''; draft.startedAt = Date.now();
-          draft.exercises = s.exercises.map(e => ({ name: e.name, bar: !!e.bar, rest: e.rest || REST, target: e.target || '', sets: e.sets.map(x => ({ w: x.w, r: x.r, t: x.t || 'n' })) }));
+          draft.exercises = s.exercises.map(e => ({ name: e.name, bar: !!e.bar, rest: e.rest || REST, target: e.target || '', angle: e.angle || 0, sets: e.sets.map(x => ({ w: x.w, r: x.r, t: x.t || 'n' })) }));
           saveDraft(); tab = 'log'; render(); window.scrollTo(0, 0);
         } }),
         h('button', { class: 'btn sm', text: t('edit'), onclick: () => {
