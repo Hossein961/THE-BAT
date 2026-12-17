@@ -728,6 +728,7 @@ function exerciseCard(ex, i) {
         h('div', { class: 'ex-head' },
       h('span', { class: 'ex-name grow', text: exName(ex.name) }),
       h('span', { class: 'tag', text: t('g_' + groupOf(ex.name)) }),
+                ex.angle ? h('span', { class: 'tag', text: '📐 ' + ex.angle + '°' }) : null,
       h('button', { class: 'btn ghost', text: t('del'), title: t('delEx'), onclick: () => { draft.exercises.splice(i, 1); saveDraft(); render(); } })),
     h('label', { class: 'field' }, t('target'),
       h('input', { value: ex.target || '', placeholder: t('targetPh'), 'aria-label': t('target'),
@@ -744,7 +745,7 @@ function exerciseCard(ex, i) {
       h('div', { class: 'ex-tools' },
         h('label', { class: 'barchk' }, t('restLbl'), restSel),
         h('label', { class: 'barchk' }, h('input', { type: 'checkbox', id: `bar-${i}`, checked: ex.bar, onchange: e => { ex.bar = e.target.checked; saveDraft(); render(); } }), t('bar')),
-        h('button', { class: 'btn sm', text: t('autoWarm'), onclick: () => addWarmups(ex) }))));
+        h('button', { class: 'btn sm', text: t('angleBtn'), onclick: () => measureAngle(ex) }))));
 }
 
 function pickerCard() {
@@ -807,7 +808,7 @@ function elapsedText() {
 setInterval(() => { const el = document.getElementById('elapsed'); if (el && draft.startedAt) el.textContent = elapsedText(); }, 1000);
 
 function cleanExercises(exs) {
-  return exs.map(e => ({ name: e.name.trim(), bar: !!e.bar, rest: e.rest || REST,target: (e.target || '').trim(),
+  return exs.map(e => ({ name: e.name.trim(), bar: !!e.bar, rest: e.rest || REST,target: (e.target || '').trim(), angle: e.angle || 0,
     sets: e.sets.filter(s => num(s.r) > 0).map(s => ({ w: num(s.w), r: Math.round(num(s.r)), t: s.t || 'n' })) }))
     .filter(e => e.name && e.sets.length);
 }
@@ -833,7 +834,7 @@ async function saveRoutine(name) {
   if (!name) { toast(t('needRtName'), true); return; }
   if (!store) { toast(t('notReady'), true); return; }
   const exercises = cleanExercises(draft.exercises);
-  const list = exercises.length ? exercises : draft.exercises.filter(e => e.name.trim()).map(e => ({ name: e.name, bar: !!e.bar, rest: e.rest || REST, target: (e.target || '').trim(), sets: [] }));
+  const list = exercises.length ? exercises : draft.exercises.filter(e => e.name.trim()).map(e => ({ name: e.name, bar: !!e.bar, rest: e.rest || REST, target: (e.target || '').trim(), angle: e.angle || 0, sets: [] }));
   if (!list.length) { toast(t('needEx'), true); return; }
   try {
     await store.save('routines', { id: uid('r'), name, exercises: list, updatedAt: Date.now() });
