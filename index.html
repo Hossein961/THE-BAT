@@ -252,7 +252,7 @@ const LOCALE = { ar: 'ar-u-nu-latn', en: 'en-GB', ru: 'ru-RU' };
 const ruPlural = (n, one, few, many) => { const a = n % 10, b = n % 100; return a === 1 && b !== 11 ? one : a >= 2 && a <= 4 && (b < 12 || b > 14) ? few : many; };
 const STR = {
   ar: {
-    appName: 'THE BAT',ckTitle: 'قياسات الجسم والصور', ckHint: 'سجّل قياساتك (بالسنتيمتر) وصورك كل أسبوعين لتقارن النمو.', ckDue: d => d > 0 ? 'موعد القياس القادم بعد ' + d + ' يوم' : 'حان موعد قياس جديد', ckFirst: 'ابدأ بأول قياس لك', ckWeight: 'الوزن (كغ)', ckAddPhoto: '+ أضف صورة', ckSave: 'احفظ القياس', ckSaved: 'حُفظ القياس', ckFail: e => 'لم يُحفظ القياس: ' + e, ckEmpty: 'اكتب قياساً أو أضف صورة أولاً', ckCompare: 'مقارنة آخر قياسين', ckMuscle: 'العضلة', ckDiff: 'الفرق', ckNeed2: 'تظهر المقارنة بعد قياسين.', ckHistory: 'سجل القياسات', ckPhotoFail: 'تعذّرت معالجة الصورة', ckCm: 'سم', ckDeleted: 'حُذف القياس', m_shoulders: 'الأكتاف', m_chest: 'الصدر', m_waist: 'الخصر', m_hips: 'الورك', m_armR: 'الذراع اليمنى', m_armL: 'الذراع اليسرى', m_thighR: 'الفخذ الأيمن', m_thighL: 'الفخذ الأيسر', m_calf: 'السمانة', target: 'الهدف (عدات)', targetPh: 'مثل 8–12', syncDevice: 'محفوظ على هذا الجهاز', backup: 'نسخة احتياطية', backupHint: 'بياناتك محفوظة على هذا الهاتف فقط. صدّر نسخة احتياطية من وقت لآخر واحفظها في مكان آمن، واستوردها إذا غيّرت الهاتف.', exportBtn: 'تصدير', importBtn: 'استيراد', exported: 'تم تصدير النسخة الاحتياطية', imported: n => 'تم استيراد ' + n + ' عنصر', importFail: 'الملف ليس نسخة احتياطية صالحة', loading: 'جارٍ تحميل سجلك…',
+    appName: 'THE BAT',angleTitle: 'زاوية البنش', angleBtn: 'زاوية البنش', angleHint: 'ضع الجوال مسطّحًا على سطح البنش والشاشة لفوق، وانتظر حتى يثبت الرقم.', angleLock: 'ثبّت', angleUnlock: 'ألغِ التثبيت', angleUse: 'استخدمها للتمرين', anglePermit: 'اضغط «ابدأ» للسماح باستخدام حساسات الجوال.', angleStart: 'ابدأ', angleDenied: 'لم يُسمح باستخدام الحساسات. فعّلها من إعدادات المتصفح.', angleNone: 'لا يوجد حساس حركة في هذا الجهاز أو المتصفح.',ckTitle: 'قياسات الجسم والصور', ckHint: 'سجّل قياساتك (بالسنتيمتر) وصورك كل أسبوعين لتقارن النمو.', ckDue: d => d > 0 ? 'موعد القياس القادم بعد ' + d + ' يوم' : 'حان موعد قياس جديد', ckFirst: 'ابدأ بأول قياس لك', ckWeight: 'الوزن (كغ)', ckAddPhoto: '+ أضف صورة', ckSave: 'احفظ القياس', ckSaved: 'حُفظ القياس', ckFail: e => 'لم يُحفظ القياس: ' + e, ckEmpty: 'اكتب قياساً أو أضف صورة أولاً', ckCompare: 'مقارنة آخر قياسين', ckMuscle: 'العضلة', ckDiff: 'الفرق', ckNeed2: 'تظهر المقارنة بعد قياسين.', ckHistory: 'سجل القياسات', ckPhotoFail: 'تعذّرت معالجة الصورة', ckCm: 'سم', ckDeleted: 'حُذف القياس', m_shoulders: 'الأكتاف', m_chest: 'الصدر', m_waist: 'الخصر', m_hips: 'الورك', m_armR: 'الذراع اليمنى', m_armL: 'الذراع اليسرى', m_thighR: 'الفخذ الأيمن', m_thighL: 'الفخذ الأيسر', m_calf: 'السمانة', target: 'الهدف (عدات)', targetPh: 'مثل 8–12', syncDevice: 'محفوظ على هذا الجهاز', backup: 'نسخة احتياطية', backupHint: 'بياناتك محفوظة على هذا الهاتف فقط. صدّر نسخة احتياطية من وقت لآخر واحفظها في مكان آمن، واستوردها إذا غيّرت الهاتف.', exportBtn: 'تصدير', importBtn: 'استيراد', exported: 'تم تصدير النسخة الاحتياطية', imported: n => 'تم استيراد ' + n + ' عنصر', importFail: 'الملف ليس نسخة احتياطية صالحة', loading: 'جارٍ تحميل سجلك…',
     tabLog: 'التمرين', tabHistory: 'السجل', tabProgress: 'التقدّم',
     syncLocal: 'يُحفظ السجل في هذا المتصفح فقط', syncSignin: 'سجّل الدخول ليُحفظ سجلك في حسابك؛ الآن يُحفظ في هذا المتصفح فقط',
     syncOk: 'محفوظ في حسابك', syncStale: 'قد لا يكون السجل محدّثاً، لم نصل إلى الخادم بعد', syncFail: 'تعذّر الوصول إلى سجلك حتى الآن',
@@ -298,7 +298,7 @@ const STR = {
     rt_push: 'دفع: صدر وأكتاف وترايسبس', rt_pull: 'سحب: ظهر وبايسبس', rt_legs: 'أرجل وبطن', q: ['«', '»']
   },
   en: {
-    appName: 'THE BAT',// 2) الإنجليزي
+    appName: 'THE BAT',angleTitle: 'Bench angle', angleBtn: 'Bench angle', angleHint: 'Lay the phone flat on the bench pad, screen up, and wait for the number to settle.', angleLock: 'Lock', angleUnlock: 'Unlock', angleUse: 'Use for this exercise', anglePermit: 'Tap Start to allow motion sensors.', angleStart: 'Start', angleDenied: 'Sensor access was denied. Enable it in the browser settings.', angleNone: 'No motion sensor on this device or browser.',// 2) الإنجليزي
  ckTitle: 'Body measurements and photos', ckHint: 'Log your measurements (cm) and photos every two weeks to compare growth.', ckDue: d => d > 0 ? 'Next check-in in ' + d + (d === 1 ? ' day' : ' days') : 'Time for a new check-in', ckFirst: 'Start with your first check-in', ckWeight: 'Weight (kg)', ckAddPhoto: '+ Add photo', ckSave: 'Save check-in', ckSaved: 'Check-in saved', ckFail: e => 'Check-in not saved: ' + e, ckEmpty: 'Enter a measurement or add a photo first', ckCompare: 'Last two check-ins', ckMuscle: 'Muscle', ckDiff: 'Change', ckNeed2: 'The comparison appears after two check-ins.', ckHistory: 'Check-in history', ckPhotoFail: 'Could not process the photo', ckCm: 'cm', ckDeleted: 'Check-in deleted', m_shoulders: 'Shoulders', m_chest: 'Chest', m_waist: 'Waist', m_hips: 'Hips', m_armR: 'Right arm', m_armL: 'Left arm', m_thighR: 'Right thigh', m_thighL: 'Left thigh', m_calf: 'Calf', target: 'Target reps', targetPh: 'e.g. 8–12', syncDevice: 'Saved on this device', backup: 'Backup', backupHint: 'Your data lives only on this phone. Export a backup now and then and keep it somewhere safe; import it if you change phones.', exportBtn: 'Export', importBtn: 'Import', exported: 'Backup exported', imported: n => 'Imported ' + n + ' items', importFail: 'That file is not a valid backup', loading: 'Loading your log…',
     tabLog: 'Workout', tabHistory: 'History', tabProgress: 'Progress',
     syncLocal: 'Saved in this browser only', syncSignin: 'Sign in to save to your account; for now it is saved in this browser only',
@@ -345,7 +345,7 @@ const STR = {
     rt_push: 'Push: chest, shoulders, triceps', rt_pull: 'Pull: back and biceps', rt_legs: 'Legs and abs', q: ['“', '”']
   },
   ru: {
-    appName: 'THE BAT',// 3) الروسي
+    appName: 'THE BAT',angleTitle: 'Угол скамьи', angleBtn: 'Угол скамьи', angleHint: 'Положите телефон экраном вверх на сиденье скамьи и подождите, пока число стабилизируется.', angleLock: 'Зафиксировать', angleUnlock: 'Снять', angleUse: 'Использовать для упражнения', anglePermit: 'Нажмите «Старт», чтобы разрешить датчики движения.', angleStart: 'Старт', angleDenied: 'Доступ к датчикам запрещён. Включите его в настройках браузера.', angleNone: 'На этом устройстве или в браузере нет датчика движения.',// 3) الروسي
  ckTitle: 'Замеры тела и фото', ckHint: 'Записывайте замеры (в см) и фото раз в две недели, чтобы сравнивать рост.', ckDue: d => d > 0 ? 'Следующий замер через ' + d + ' ' + ruPlural(d, 'день', 'дня', 'дней') : 'Пора делать новый замер', ckFirst: 'Сделайте первый замер', ckWeight: 'Вес (кг)', ckAddPhoto: '+ Добавить фото', ckSave: 'Сохранить замер', ckSaved: 'Замер сохранён', ckFail: e => 'Замер не сохранён: ' + e, ckEmpty: 'Введите замер или добавьте фото', ckCompare: 'Два последних замера', ckMuscle: 'Мышца', ckDiff: 'Разница', ckNeed2: 'Сравнение появится после двух замеров.', ckHistory: 'История замеров', ckPhotoFail: 'Не удалось обработать фото', ckCm: 'см', ckDeleted: 'Замер удалён', m_shoulders: 'Плечи', m_chest: 'Грудь', m_waist: 'Талия', m_hips: 'Бёдра', m_armR: 'Правая рука', m_armL: 'Левая рука', m_thighR: 'Правое бедро', m_thighL: 'Левое бедро', m_calf: 'Икра', target: 'Цель (повт.)', targetPh: 'напр. 8–12', syncDevice: 'Сохранено на этом устройстве', backup: 'Резервная копия', backupHint: 'Данные хранятся только на этом телефоне. Время от времени экспортируйте копию и храните её в надёжном месте; импортируйте её при смене телефона.', exportBtn: 'Экспорт', importBtn: 'Импорт', exported: 'Копия экспортирована', imported: n => 'Импортировано записей: ' + n, importFail: 'Файл не является резервной копией', loading: 'Загрузка журнала…',
     tabLog: 'Тренировка', tabHistory: 'История', tabProgress: 'Прогресс',
     syncLocal: 'Сохраняется только в этом браузере', syncSignin: 'Войдите, чтобы сохранять в аккаунт; сейчас данные хранятся только в этом браузере',
@@ -655,7 +655,49 @@ function addWarmups(ex) {
   ex.sets = out.concat(ex.sets.filter(s => s.t !== 'w'));
   saveDraft(); render(); toast(t('warmAdded', out.length));
 }
-
+function measureAngle(ex) {
+  let angle = null, locked = false, handler = null;
+  const buf = [];
+  const big = h('div', { style: 'font-size:4rem;font-weight:700;direction:ltr;font-family:var(--font-display)', text: '--' });
+  const info = h('div', { class: 'muted', style: 'text-align:center;max-width:320px', text: t('angleHint') });
+  const close = () => { if (handler) window.removeEventListener('devicemotion', handler); o.remove(); };
+  const lockBtn = h('button', { class: 'btn', text: t('angleLock'), onclick: () => {
+    locked = !locked; lockBtn.textContent = locked ? t('angleUnlock') : t('angleLock');
+  } });
+  const useBtn = h('button', { class: 'btn primary', text: t('angleUse'), onclick: () => {
+    if (angle == null) return;
+    ex.angle = angle; saveDraft(); close(); render();
+  } });
+  const o = h('div', { style: 'position:fixed;inset:0;z-index:30;background:#000e;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:16px' },
+    h('h3', { text: t('angleTitle') }), big, info,
+    h('div', { class: 'row' }, lockBtn, useBtn, h('button', { class: 'btn ghost', text: t('close'), onclick: close })));
+  document.body.append(o);
+  const start = () => {
+    handler = e => {
+      if (locked) return;
+      const a = e.accelerationIncludingGravity;
+      if (!a || a.x == null || a.z == null) return;
+      const deg = Math.atan2(Math.sqrt(a.x * a.x + a.y * a.y), Math.abs(a.z)) * 180 / Math.PI;
+      buf.push(deg); if (buf.length > 12) buf.shift();
+      angle = Math.round(buf.reduce((s, v) => s + v, 0) / buf.length);
+      big.textContent = angle + '°';
+    };
+    window.addEventListener('devicemotion', handler);
+    setTimeout(() => { if (angle == null) info.textContent = t('angleNone'); }, 2500);
+  };
+  const DM = window.DeviceMotionEvent;
+  if (DM && typeof DM.requestPermission === 'function') {
+    info.textContent = t('anglePermit');
+    const ask = h('button', { class: 'btn primary', text: t('angleStart'), onclick: async () => {
+      try {
+        const r = await DM.requestPermission();
+        if (r === 'granted') { ask.remove(); info.textContent = t('angleHint'); start(); } else info.textContent = t('angleDenied');
+      } catch { info.textContent = t('angleDenied'); }
+    } });
+    o.insertBefore(ask, o.lastChild);
+  } else if (DM) start();
+  else info.textContent = t('angleNone');
+}
 function exerciseCard(ex, i) {
   const last = lastTimeFor(ex.name);
   const best = bestFor(ex.name, draft.id);
