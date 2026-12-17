@@ -38,7 +38,7 @@ body::after {
   inset: 0;
   z-index: -1;
   background-color: #141a24;
-  background-image: url("batman_logo");
+  background-image: url("batman_logo.jpeg");
   background-size: min(85vw, 520px) auto;
   background-position: center;
   background-repeat: no-repeat;
@@ -621,7 +621,7 @@ function startFromRoutine(rt) {
   draft = newDraft();
   draft.title = rtName(rt); draft.startedAt = Date.now();
   draft.exercises = rt.exercises.map(x => typeof x === 'string' ? makeExercise(x)
-    : Object.assign(makeExercise(x.name), { bar: !!x.bar, rest: x.rest || REST, x.target || '', angle: x.angle || 0 }, lastTimeFor(x.name) || !x.sets || !x.sets.length ? {} : { sets: x.sets.map(s => ({ w: s.w, r: s.r, t: s.t || 'n' })) }));
+    : Object.assign(makeExercise(x.name), { bar: !!x.bar, rest: x.rest || REST, target: x.target || '', angle: x.angle || 0 }, lastTimeFor(x.name) || !x.sets || !x.sets.length ? {} : { sets: x.sets.map(s => ({ w: s.w, r: s.r, t: s.t || 'n' })) }));
   saveDraft(); render(); toast(t('startedRoutine', draft.title));
 }
 
@@ -745,6 +745,7 @@ function exerciseCard(ex, i) {
       h('div', { class: 'ex-tools' },
         h('label', { class: 'barchk' }, t('restLbl'), restSel),
         h('label', { class: 'barchk' }, h('input', { type: 'checkbox', id: `bar-${i}`, checked: ex.bar, onchange: e => { ex.bar = e.target.checked; saveDraft(); render(); } }), t('bar')),
+        h('button', { class: 'btn sm', text: t('autoWarm'), onclick: () => addWarmups(ex) }),
         h('button', { class: 'btn sm', text: t('angleBtn'), onclick: () => measureAngle(ex) }))));
 }
 
